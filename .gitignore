@@ -1,0 +1,23 @@
+# Private configuration
+config.h
+
+# Arduino IDE
+*.hex
+*.elf
+*.bin
+
+# Build files
+build/
+.pio/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
