@@ -9,6 +9,7 @@
 #include <WiFiManager.h>
 #include <ArduinoJson.h>
 #include <time.h>
+#include <config.h>
 
 extern "C" {
 #include "user_interface.h"
