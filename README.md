@@ -10,13 +10,13 @@ This device allows users to record and store fitness data through a simple menu-
 
 ### Device Preview
 
-
+![Fitness Tracker](images/fitness-tracker.jpg)
 
 *Personal fitness tracker built with a Wemos D1 (ESP8266).*
 
 ### OLED Interface
 
-
+![OLED Interface](images/oled-interface.jpg)
 
 *OLED display showing the device menu.*
 
@@ -174,7 +174,3 @@ ESP8266-Based-Personal-Fitness-Tracker/
 - Improved synchronization error handling
 - Enhanced power management
 - Additional data visualization and progress tracking
-
-## License
-
-No license has been specified for this project.

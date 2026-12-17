@@ -1,110 +1,169 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
   <defs>
     <style>
-      text { font-family: Arial, Helvetica, sans-serif; fill: #e5e7eb; }
-      .title { font-size: 28px; font-weight: bold; }
-      .subtitle { font-size: 14px; fill: #9ca3af; }
-      .heading { font-size: 18px; font-weight: bold; }
+      text { font-family: Arial, Helvetica, sans-serif; fill: #e2e8f0; }
+      .title { font-size: 30px; font-weight: bold; }
+      .subtitle { font-size: 14px; fill: #94a3b8; }
+      .heading { font-size: 19px; font-weight: bold; }
       .label { font-size: 14px; }
       .small { font-size: 12px; fill: #cbd5e1; }
       .pin { font-size: 13px; font-weight: bold; }
-      .card { fill: #1e293b; stroke: #475569; stroke-width: 1.5; rx: 12; }
-      .board { fill: #164e3b; stroke: #34d399; stroke-width: 2; rx: 16; }
-      .signal { fill: none; stroke-width: 2.5; }
+      .card { fill: #1e293b; stroke: #475569; stroke-width: 2; }
+      .board { fill: #14532d; stroke: #4ade80; stroke-width: 2; }
+      .chip { fill: #0f172a; stroke: #64748b; stroke-width: 1.5; }
+      .wire { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
       .power { stroke: #ef4444; }
       .ground { stroke: #94a3b8; }
       .i2c { stroke: #38bdf8; }
       .encoder { stroke: #a78bfa; }
       .button { stroke: #fbbf24; }
+      .port { fill: #e2e8f0; stroke: #0f172a; stroke-width: 1; }
     </style>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="850" fill="#0f172a"/>
+  <rect width="1200" height="900" fill="#0f172a"/>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <text x="600" y="48" text-anchor="middle" class="title">ESP8266 Fitness Tracker</text>
-  <text x="600" y="75" text-anchor="middle" class="subtitle">Hardware Wiring Diagram — Wemos D1 / ESP8266</text>
+  <text x="600" y="76" text-anchor="middle" class="subtitle">Hardware Wiring Diagram | Wemos D1 (ESP8266)</text>
 
-  <!-- OLED -->
-  <rect x="55" y="135" width="300" height="190" class="card"/>
-  <text x="205" y="170" text-anchor="middle" class="heading">OLED Display</text>
-  <text x="205" y="193" text-anchor="middle" class="small">SSD1306 — 128x64 — I2C</text>
-  <line x1="85" y1="220" x2="125" y2="220" class="signal power"/>
-  <text x="140" y="225" class="label">VCC → 3.3V</text>
-  <line x1="85" y1="250" x2="125" y2="250" class="signal ground"/>
-  <text x="140" y="255" class="label">GND → GND</text>
-  <line x1="85" y1="280" x2="125" y2="280" class="signal i2c"/>
-  <text x="140" y="285" class="label">SDA → D2 (GPIO4)</text>
-  <line x1="85" y1="305" x2="125" y2="305" class="signal i2c"/>
-  <text x="140" y="310" class="label">SCL → D1 (GPIO5)</text>
+  <!-- WIRES: OLED -->
+  <path d="M340 250 H390 V300 H420" class="wire power"/>
+  <path d="M340 290 H375 V350 H420" class="wire ground"/>
+  <path d="M340 330 H360 V410 H420" class="wire i2c"/>
+  <path d="M340 370 H350 V460 H420" class="wire i2c"/>
 
-  <!-- Rotary Encoder -->
-  <rect x="55" y="390" width="300" height="190" class="card"/>
-  <text x="205" y="425" text-anchor="middle" class="heading">Rotary Encoder</text>
-  <text x="205" y="448" text-anchor="middle" class="small">CLK / DT / SW</text>
-  <line x1="85" y1="475" x2="125" y2="475" class="signal encoder"/>
-  <text x="140" y="480" class="label">CLK → D5 (GPIO14)</text>
-  <line x1="85" y1="505" x2="125" y2="505" class="signal encoder"/>
-  <text x="140" y="510" class="label">DT → D6 (GPIO12)</text>
-  <line x1="85" y1="535" x2="125" y2="535" class="signal encoder"/>
-  <text x="140" y="540" class="label">SW → D7 (GPIO13)</text>
-  <text x="85" y="565" class="small">GND → GND</text>
+  <!-- WIRES: ROTARY ENCODER -->
+  <path d="M340 565 H390 V630 H420" class="wire encoder"/>
+  <path d="M340 605 H375 V680 H420" class="wire encoder"/>
+  <path d="M340 645 H350 V750 H820 V410 H780" class="wire encoder"/>
+  <path d="M340 685 H330 V800 H800 V650 H780" class="wire ground"/>
 
-  <!-- ESP8266 Board -->
-  <rect x="445" y="135" width="310" height="510" class="board"/>
-  <text x="600" y="175" text-anchor="middle" class="heading">Wemos D1</text>
-  <text x="600" y="198" text-anchor="middle" class="small">ESP8266 Development Board</text>
+  <!-- WIRES: BUTTONS -->
+  <path d="M780 500 H850" class="wire button"/>
+  <path d="M780 590 H850" class="wire button"/>
+  <path d="M420 520 H390 V150 H830 V300 H850" class="wire button"/>
+  <path d="M420 570 H370 V165 H810 V390 H850" class="wire button"/>
 
-  <rect x="490" y="225" width="220" height="360" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
-  <text x="600" y="260" text-anchor="middle" class="heading">ESP8266</text>
-  <text x="600" y="285" text-anchor="middle" class="small">GPIO Pin Mapping</text>
+  <!-- COMMON BUTTON GROUND -->
+  <path d="M850 340 V470 H880" class="wire ground"/>
+  <path d="M850 430 V470" class="wire ground"/>
+  <path d="M850 530 V470" class="wire ground"/>
+  <path d="M850 620 V470" class="wire ground"/>
+  <path d="M880 470 H920" class="wire ground"/>
 
-  <text x="515" y="325" class="pin">3V3</text>
-  <text x="515" y="360" class="pin">GND</text>
-  <text x="515" y="395" class="pin">D1 / GPIO5</text>
-  <text x="515" y="430" class="pin">D2 / GPIO4</text>
-  <text x="515" y="465" class="pin">D3 / GPIO0</text>
-  <text x="515" y="500" class="pin">D4 / GPIO2</text>
-  <text x="515" y="535" class="pin">D5 / GPIO14</text>
-  <text x="515" y="570" class="pin">D6 / GPIO12</text>
+  <!-- OLED CARD -->
+  <rect x="50" y="180" width="290" height="230" rx="12" class="card"/>
+  <text x="195" y="215" text-anchor="middle" class="heading">OLED Display</text>
+  <text x="195" y="239" text-anchor="middle" class="small">SSD1306 - 128x64 - I2C</text>
 
-  <text x="650" y="325" class="pin">D7 / GPIO13</text>
-  <text x="650" y="360" class="pin">TX / GPIO1</text>
-  <text x="650" y="395" class="pin">RX / GPIO3</text>
+  <circle cx="340" cy="250" r="5" class="port"/>
+  <text x="75" y="255" class="label">VCC (3.3V)</text>
 
-  <!-- Buttons -->
-  <rect x="845" y="135" width="300" height="300" class="card"/>
-  <text x="995" y="170" text-anchor="middle" class="heading">Push Buttons</text>
-  <text x="995" y="193" text-anchor="middle" class="small">Each button connects its GPIO pin to GND</text>
+  <circle cx="340" cy="290" r="5" class="port"/>
+  <text x="75" y="295" class="label">GND</text>
 
-  <line x1="875" y1="235" x2="915" y2="235" class="signal button"/>
-  <text x="930" y="240" class="label">Select → D3 (GPIO0)</text>
+  <circle cx="340" cy="330" r="5" class="port"/>
+  <text x="75" y="335" class="label">SDA</text>
 
-  <line x1="875" y1="280" x2="915" y2="280" class="signal button"/>
-  <text x="930" y="285" class="label">Previous → D4 (GPIO2)</text>
+  <circle cx="340" cy="370" r="5" class="port"/>
+  <text x="75" y="375" class="label">SCL</text>
 
-  <line x1="875" y1="325" x2="915" y2="325" class="signal button"/>
-  <text x="930" y="330" class="label">Menu Back → TX (GPIO1)</text>
+  <!-- ROTARY CARD -->
+  <rect x="50" y="500" width="290" height="230" rx="12" class="card"/>
+  <text x="195" y="535" text-anchor="middle" class="heading">Rotary Encoder</text>
 
-  <line x1="875" y1="370" x2="915" y2="370" class="signal button"/>
-  <text x="930" y="375" class="label">Next → RX (GPIO3)</text>
+  <circle cx="340" cy="565" r="5" class="port"/>
+  <text x="75" y="570" class="label">CLK</text>
 
-  <text x="875" y="410" class="small">Other terminal of every button → GND</text>
+  <circle cx="340" cy="605" r="5" class="port"/>
+  <text x="75" y="610" class="label">DT</text>
 
-  <!-- Connection notes -->
-  <rect x="845" y="485" width="300" height="160" class="card"/>
-  <text x="995" y="520" text-anchor="middle" class="heading">Power &amp; Ground</text>
-  <text x="870" y="555" class="label">• OLED VCC → 3.3V</text>
-  <text x="870" y="585" class="label">• All GND connections are common</text>
-  <text x="870" y="615" class="label">• Inputs use INPUT_PULLUP</text>
+  <circle cx="340" cy="645" r="5" class="port"/>
+  <text x="75" y="650" class="label">SW</text>
 
-  <!-- Bottom notes -->
-  <rect x="55" y="685" width="1090" height="105" class="card"/>
-  <text x="80" y="720" class="heading">Important Notes</text>
-  <text x="80" y="750" class="small">1. GPIO0 (D3) and GPIO2 (D4) are boot configuration pins. Connected buttons may affect startup if held during boot.</text>
-  <text x="80" y="773" class="small">2. TX and RX are UART pins. Using them for buttons may interfere with serial communication and uploading/debugging.</text>
+  <circle cx="340" cy="685" r="5" class="port"/>
+  <text x="75" y="690" class="label">GND</text>
 
-  <!-- Footer -->
-  <text x="600" y="825" text-anchor="middle" class="subtitle">ESP8266-Based Personal Fitness Tracker</text>
+  <!-- ESP8266 BOARD -->
+  <rect x="420" y="180" width="360" height="550" rx="18" class="board"/>
+  <text x="600" y="220" text-anchor="middle" class="heading">Wemos D1</text>
+  <text x="600" y="245" text-anchor="middle" class="small">ESP8266 Development Board</text>
+
+  <rect x="500" y="290" width="200" height="340" rx="12" class="chip"/>
+  <text x="600" y="350" text-anchor="middle" class="heading">ESP8266</text>
+  <text x="600" y="375" text-anchor="middle" class="small">Microcontroller</text>
+
+  <text x="450" y="305" class="pin">3V3</text>
+  <text x="450" y="355" class="pin">GND</text>
+  <text x="450" y="415" class="pin">D1 / GPIO5</text>
+  <text x="450" y="465" class="pin">D2 / GPIO4</text>
+  <text x="450" y="525" class="pin">D3 / GPIO0</text>
+  <text x="450" y="575" class="pin">D4 / GPIO2</text>
+  <text x="450" y="635" class="pin">D5 / GPIO14</text>
+  <text x="450" y="685" class="pin">D6 / GPIO12</text>
+
+  <text x="710" y="415" class="pin">D7 / GPIO13</text>
+  <text x="710" y="505" class="pin">TX / GPIO1</text>
+  <text x="710" y="595" class="pin">RX / GPIO3</text>
+  <text x="710" y="655" class="pin">GND</text>
+
+  <!-- BOARD PIN CONNECTION DOTS -->
+  <circle cx="420" cy="300" r="5" class="port"/>
+  <circle cx="420" cy="350" r="5" class="port"/>
+  <circle cx="420" cy="410" r="5" class="port"/>
+  <circle cx="420" cy="460" r="5" class="port"/>
+  <circle cx="420" cy="520" r="5" class="port"/>
+  <circle cx="420" cy="570" r="5" class="port"/>
+  <circle cx="420" cy="630" r="5" class="port"/>
+  <circle cx="420" cy="680" r="5" class="port"/>
+
+  <circle cx="780" cy="410" r="5" class="port"/>
+  <circle cx="780" cy="500" r="5" class="port"/>
+  <circle cx="780" cy="590" r="5" class="port"/>
+  <circle cx="780" cy="650" r="5" class="port"/>
+
+  <!-- BUTTON CARD -->
+  <rect x="850" y="180" width="300" height="500" rx="12" class="card"/>
+  <text x="1000" y="215" text-anchor="middle" class="heading">Push Buttons</text>
+  <text x="1000" y="240" text-anchor="middle" class="small">Each button connects GPIO to GND</text>
+
+  <circle cx="850" cy="300" r="5" class="port"/>
+  <text x="880" y="305" class="label">Select - D3 (GPIO0)</text>
+
+  <circle cx="850" cy="390" r="5" class="port"/>
+  <text x="880" y="395" class="label">Previous - D4 (GPIO2)</text>
+
+  <circle cx="850" cy="500" r="5" class="port"/>
+  <text x="880" y="505" class="label">Menu Back - TX (GPIO1)</text>
+
+  <circle cx="850" cy="590" r="5" class="port"/>
+  <text x="880" y="595" class="label">Next - RX (GPIO3)</text>
+
+  <text x="880" y="455" class="small">Common GND connection</text>
+  <circle cx="920" cy="470" r="5" class="port"/>
+
+  <!-- LEGEND -->
+  <rect x="850" y="710" width="300" height="115" rx="12" class="card"/>
+  <text x="875" y="740" class="heading">Wire Legend</text>
+
+  <line x1="880" y1="765" x2="920" y2="765" class="wire power"/>
+  <text x="935" y="770" class="small">3.3V Power</text>
+
+  <line x1="880" y1="790" x2="920" y2="790" class="wire ground"/>
+  <text x="935" y="795" class="small">GND</text>
+
+  <line x1="1030" y1="765" x2="1070" y2="765" class="wire i2c"/>
+  <text x="1080" y="770" class="small">I2C</text>
+
+  <line x1="1030" y1="790" x2="1070" y2="790" class="wire encoder"/>
+  <text x="1080" y="795" class="small">Encoder</text>
+
+  <!-- NOTES -->
+  <rect x="50" y="755" width="740" height="110" rx="12" class="card"/>
+  <text x="75" y="790" class="heading">Important Notes</text>
+  <text x="75" y="820" class="small">• Use 3.3V logic levels and connect all GND terminals together.</text>
+  <text x="75" y="845" class="small">• GPIO0 and GPIO2 affect boot mode; TX/RX are shared with UART communication.</text>
+
+  <text x="600" y="890" text-anchor="middle" class="subtitle">ESP8266-Based Personal Fitness Tracker</text>
 </svg>
